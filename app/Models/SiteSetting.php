@@ -22,7 +22,6 @@ class SiteSetting extends Model
         'header_logo_alt',
         'favicon',
         'banner_image',
-        'banner_image_mobile',
         'banner_alt',
         'banner_caption',
         'headline_prefix',
@@ -40,6 +39,9 @@ class SiteSetting extends Model
         'whatsapp_url',
         'success_message',
         'duplicate_message',
+        'lead_notification_channel',
+        'notification_message',
+        'notification_timeout_minutes',
         'google_tag_id',
         'google_analytics_id',
         'facebook_pixel_id',
@@ -63,6 +65,7 @@ class SiteSetting extends Model
             'zapier_enabled' => 'boolean',
             'recaptcha_enabled' => 'boolean',
             'whatsapp_enabled' => 'boolean',
+            'notification_timeout_minutes' => 'integer',
         ];
     }
 
@@ -96,5 +99,12 @@ class SiteSetting extends Model
         return $this->recaptcha_enabled
             && filled($this->recaptcha_site_key)
             && filled($this->recaptcha_secret_key);
+    }
+
+    public function leadNotificationChannel(): string
+    {
+        return in_array($this->lead_notification_channel, ['sms', 'whatsapp'], true)
+            ? $this->lead_notification_channel
+            : 'disabled';
     }
 }
