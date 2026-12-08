@@ -4,9 +4,8 @@ use App\Models\Lead;
 use App\Models\PageView;
 use App\Models\SiteSetting;
 use App\Rules\GuatemalaPhoneNumber;
-use App\Services\RecaptchaVerifier;
 use App\Services\LeadNotificationService;
-use App\Http\Controllers\TwilioStatusController;
+use App\Services\RecaptchaVerifier;
 use App\Support\DeviceDetector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -80,5 +79,3 @@ Route::post('/leads', function (Request $request) {
 
     return back()->with('status', $settings->success_message ?: 'Gracias. Un asesor te llamara en minutos.');
 })->name('leads.store');
-
-Route::post('/webhooks/twilio/status', TwilioStatusController::class)->name('twilio.status');
